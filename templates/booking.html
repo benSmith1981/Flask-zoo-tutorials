@@ -1,98 +1,36 @@
 {% extends "base.html" %} 
- 
 {% block content %} 
- 
 <div class="container my-5"> 
- 
-    <h1 class="text-center mb-4"> 
-        Book Your Zoo Tickets 
-    </h1> 
- 
-    <p class="text-center"> 
-        Choose your tickets and select how many you need. 
-    </p> 
- 
-    <div class="row justify-content-center"> 
- 
-        <div class="col-md-7"> 
- 
-            <div class="card shadow p-4"> 
- 
-                <form method="POST" 
-                      action="{{ url_for('booking') }}"> 
- 
-                    <!-- Ticket type --> 
- 
-                    <div class="mb-3"> 
- 
-                        <label class="form-label" 
-                               for="ticket_id"> 
-                            Select ticket type 
-                        </label> 
- 
-                        <select class="form-select" 
-                                name="ticket_id" 
-                                id="ticket_id" 
-                                required> 
- 
-                            <option value=""> 
-                                Choose a ticket 
-                            </option> 
- 
-                            {% for ticket in tickets %} 
- 
-                            <option value="{{ ticket.ticket_id }}"> 
- 
-                                {{ ticket.ticket_name }} 
-                                - £{{ "%.2f"|format(ticket.price) }} 
- 
-                            </option> 
- 
-                            {% endfor %} 
- 
-                        </select> 
- 
-                    </div> 
- 
- 
-                    <!-- Quantity --> 
- 
-                    <div class="mb-4"> 
- 
-                        <label class="form-label" 
-                               for="quantity"> 
-                            Number of tickets 
-                        </label> 
- 
-                        <input type="number" 
-                               class="form-control" 
-                               name="quantity" 
-                               id="quantity" 
-                               min="1" 
-                               max="20" 
-                               value="1" 
-                               required> 
- 
-                    </div> 
- 
- 
-                    <!-- Submit button --> 
- 
-                    <button type="submit" 
-                            class="btn btn-success btn-lg w-100"> 
- 
-                        Continue to Summary 
- 
-                    </button> 
- 
-                </form> 
- 
+    <h1 class="text-center mb-4">Book Your Zoo Tickets</h1> 
+    <p class="text-center">Choose how many of each ticket you need.</p> 
+    <div class="card shadow p-4"> 
+        <form method="POST" action="{{ url_for('booking') }}"> 
+            {% for ticket in tickets %} 
+            <div class="row align-items-center border-bottom py-3"> 
+                <div class="col-md-7"> 
+                    <strong>{{ ticket["ticket_name"] }}</strong> 
+                    <span class="text-muted"> 
+                        - £{{ "%.2f"|format(ticket["price"]) }} 
+                    </span> 
+                </div> 
+                <div class="col-md-5"> 
+                    <label class="form-label" 
+                           for="quantity_{{ ticket['ticket_id'] }}"> 
+                        Quantity 
+                    </label> 
+                    <input type="number" 
+                           class="form-control" 
+                           id="quantity_{{ ticket['ticket_id'] }}" 
+                           name="quantity_{{ ticket['ticket_id'] }}" 
+                           min="0" max="20" value="0"> 
+                </div> 
             </div> 
- 
-        </div> 
- 
+            {% endfor %} 
+            <button type="submit" 
+                    class="btn btn-success btn-lg w-100 mt-4"> 
+                Continue to Summary 
+            </button> 
+        </form> 
     </div> 
- 
 </div> 
- 
 {% endblock %} 

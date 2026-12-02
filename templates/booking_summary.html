@@ -1,89 +1,36 @@
 {% extends "base.html" %} 
- 
 {% block content %} 
- 
 <div class="container my-5"> 
- 
-    <h1 class="text-center mb-4"> 
-        Your Booking Summary 
-    </h1> 
- 
-    <div class="row justify-content-center"> 
- 
-        <div class="col-md-7"> 
- 
-            <div class="card shadow p-4"> 
- 
-                <h3>Booking Details</h3> 
- 
-                <hr> 
- 
-                <p> 
-                    <strong>Booking reference:</strong> 
-                    {{ booking.booking_id }} 
-                </p> 
- 
-                <p> 
-                    <strong>Ticket type:</strong> 
-                    {{ booking.ticket_name }} 
-                </p> 
- 
-                <p> 
-                    <strong>Price per ticket:</strong> 
-                    £{{ "%.2f"|format(booking.unit_price) }} 
-                </p> 
- 
-                <p> 
-                    <strong>Quantity:</strong> 
-                    {{ booking.quantity }} 
-                </p> 
- 
-                <hr> 
- 
-                <h3 class="text-end"> 
- 
-                    Total: 
-                    £{{ "%.2f"|format(booking.total_price) }} 
- 
-                </h3> 
- 
-                <hr> 
- 
-                {% if booking.status == 'Pending' %} 
- 
-                <form method="POST" 
-                      action="{{ url_for('pay', booking_id=booking.booking_id) }}"> 
- 
-                    <button type="submit" 
-                            class="btn btn-success btn-lg w-100"> 
- 
-                        Pay Now 
- 
-                    </button> 
- 
-                </form> 
- 
-                {% else %} 
- 
-                <p class="text-success"> 
-                    This booking has already been paid. 
-                </p> 
- 
-                {% endif %} 
- 
-                <a href="{{ url_for('booking') }}" 
-                   class="btn btn-outline-secondary mt-3"> 
- 
-                    Make Another Booking 
- 
-                </a> 
- 
-            </div> 
- 
-        </div> 
- 
-    </div> 
- 
+    <h1 class="mb-4">Booking Summary</h1> 
+    <table class="table table-striped"> 
+        <thead> 
+            <tr> 
+                <th>Ticket</th><th>Price each</th> 
+                <th>Quantity</th><th>Total</th> 
+            </tr> 
+        </thead> 
+        <tbody> 
+            {% for item in booking_items %} 
+            <tr> 
+                <td>{{ item["ticket_name"] }}</td> 
+                <td>£{{ "%.2f"|format(item["unit_price"]) }}</td> 
+                <td>{{ item["quantity"] }}</td> 
+                <td>£{{ "%.2f"|format(item["total_price"]) }}</td> 
+            </tr> 
+            {% endfor %} 
+        </tbody> 
+        <tfoot> 
+            <tr> 
+                <th colspan="3">Grand total</th> 
+                <th>£{{ "%.2f"|format(grand_total) }}</th> 
+            </tr> 
+        </tfoot> 
+    </table> 
+    <form method="POST" action="{{ url_for('pay') }}"> 
+        <button type="submit" class="btn btn-success btn-lg">Pay</button> 
+        <a href="{{ url_for('booking') }}" class="btn btn-secondary"> 
+            Change tickets 
+        </a> 
+    </form> 
 </div> 
- 
 {% endblock %} 

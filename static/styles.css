@@ -15,6 +15,7 @@ body {
     background-color: var(--cream); 
     color: var(--dark-text); 
     font-family: Arial, sans-serif; 
+    font-size: 100;
 } 
  
 /* Main headings */ 
